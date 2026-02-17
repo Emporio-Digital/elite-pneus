@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Pneus Atacado | Cotação Exclusiva</title>
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.png" type="image/png">
+    
+    <link rel="stylesheet" href="style.css">
+    <!-- Fontes Modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- A CAMADA ESCURA AGORA COBRE O SITE TODO (FIXED VIA CSS) -->
+    <div class="overlay"></div>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="container hero-content">
+            
+            <!-- Texto de Impacto -->
+            <div class="hero-text">
+                <span class="badge">💎 Venda Direta: Pessoa Física e Jurídica</span>
+                
+                <h1>O PREÇO QUE VOCÊ PRECISA PARA <span class="highlight">DOMINAR O MERCADO</span></h1>
+                <p>Não somos apenas fornecedores. Somos o segredo da margem de lucro das maiores borracharias e frotas da região.</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong>+50</strong>
+                        <span>Marcas</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>24h</strong>
+                        <span>Cotação</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>100%</strong>
+                        <span>Estoque Real</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulário Glass (Vidro) -->
+            <div class="form-wrapper">
+                <div class="glass-form">
+                    <h3>Solicitar Acesso à Tabela</h3>
+                    <p>Preencha os detalhes da sua demanda para cotação.</p>
+                    
+                    <form id="cotacaoForm">
+                        <!-- Nome -->
+                        <div class="input-line">
+                            <i class="fa-regular fa-user"></i>
+                            <input type="text" id="nome" placeholder="Nome do Responsável" required>
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div class="input-line">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <input type="tel" id="whatsapp" placeholder="WhatsApp (com DDD)" required>
+                        </div>
+
+                        <!-- Tipo de Veículo -->
+                        <div class="input-line">
+                            <i class="fa-solid fa-car"></i>
+                            <select id="tipoVeiculo" required>
+                                <option value="" disabled selected>Tipo de Veículo...</option>
+                                <option value="Passeio">Carro de Passeio</option>
+                                <option value="Moto">Motos</option>
+                                <option value="SUV/Camionete">SUV / Camionete</option>
+                                <option value="Carga">Caminhão / Carga</option>
+                                <option value="Agricola">Agrícola / OTR</option>
+                            </select>
+                        </div>
+
+                        <!-- Quantidade Exata -->
+                        <div class="input-line">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <input type="number" id="quantidade" placeholder="Quantidade exata (unidades)" min="1" required>
+                        </div>
+
+                        <!-- Descrição / Detalhes (TEXTAREA) -->
+                        <div class="input-line textarea-line">
+                            <i class="fa-solid fa-list-ul"></i>
+                            <textarea id="detalhes" placeholder="Digite aqui as medidas, aros e marcas de preferência..." required></textarea>
+                        </div>
+
+                        <!-- Cidade -->
+                        <div class="input-line">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <input type="text" id="cidade" placeholder="Cidade e Estado" required>
+                        </div>
+
+                        <button type="submit" class="btn-neon">
+                            ENVIAR COTAÇÃO <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- FAIXA DE BENEFÍCIOS -->
+    <section class="benefits-strip">
+        <div class="container strip-grid">
+            <div class="strip-item">
+                <i class="fa-solid fa-bolt"></i>
+                <div>
+                    <h4>Agilidade Extrema</h4>
+                    <p>Cotação rápida via WhatsApp.</p>
+                </div>
+            </div>
+            <div class="strip-item">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+                <div>
+                    <h4>Preço de Balcão</h4>
+                    <p>Negociação direta, sem atravessadores.</p>
+                </div>
+            </div>
+            <div class="strip-item">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <div>
+                    <h4>Mix Completo</h4>
+                    <p>Do aro 13 ao pneu de carga.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: GALERIA DE PRODUTOS/MARCAS -->
+    <section class="products-section">
+        <div class="container">
+            <h2 class="section-title">TRABALHAMOS COM AS <span class="highlight">GIGANTES DO MERCADO</span></h2>
+            <p class="section-subtitle">Do nacional ao importado premium. Se existe, nós temos.</p>
+            
+            <div class="gallery-grid">
+                <!-- Card 1 -->
+                <div class="gallery-card">
+                    <img src="https://i.ibb.co/Zpcpvd1F/images.jpg" alt="Pneus Esportivos">
+                    <div class="card-info">
+                        <h4>Linha Performance</h4>
+                        <p>Michelin, Pirelli, Continental</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="gallery-card">
+                    <img src="https://i.ibb.co/PvLgmqWJ/pngtree-a-close-up-shot-of-the-off-road-tires-on-an-image-17206728.jpg" alt="Pneus Off Road">
+                    <div class="card-info">
+                        <h4>Off-Road & 4x4</h4>
+                        <p>BFGoodrich, Dunlop, Bridgestone</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="gallery-card">
+                    <img src="https://i.ibb.co/4wRK2NpG/fotografia-macro-de-um-pneu-de-carro-mostrando-a-importancia-da-manutencao-da-roda-695181-8503.avif" alt="Pneus de Carga">
+                    <div class="card-info">
+                        <h4>Linha Pesada</h4>
+                        <p>Goodyear, Firestone, Importados</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: AUTORIDADE E LOGÍSTICA -->
+    <section class="authority-section">
+        <div class="container authority-content">
+            <div class="auth-text">
+                <h3>LOGÍSTICA QUE NÃO PARA</h3>
+                <p>Sabemos que pneu parado é dinheiro perdido. Nossa operação conta com centros de distribuição estrategicamente posicionados para garantir que sua mercadoria chegue antes do prazo.</p>
+                <ul class="check-list">
+                    <li><i class="fa-solid fa-check"></i> Nota Fiscal 100% em todas as operações</li>
+                    <li><i class="fa-solid fa-check"></i> Garantia de fábrica de 5 anos</li>
+                    <li><i class="fa-solid fa-check"></i> Consultoria técnica especializada</li>
+                </ul>
+            </div>
+            <div class="auth-image">
+                <img src="https://i.ibb.co/2YtdkGM7/estoque-Magnum-Tires.webp" alt="Estoque de Pneus">
+            </div>
+        </div>
+    </section>
+
+    <!-- ÁREA DE MARKETING EG EMPÓRIO DIGITAL -->
+    <section class="developer-marketing">
+        <div class="container dev-content">
+            <div class="dev-logo-area">
+                <i class="fa-solid fa-code"></i>
+            </div>
+            <div class="dev-text">
+                <h4>PRECISA DE UM SITE COMO ESSE?</h4>
+                <p>Aumente suas vendas com Landing Pages de alta conversão, Automação de WhatsApp e Sistemas Web.</p>
+                <a href="https://egemporiodigital.com.br" target="_blank" class="btn-dev">
+                    CONHECER A EG EMPÓRIO DIGITAL <i class="fa-solid fa-arrow-right-long"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="footer-simple">
+        <div class="container">
+            <p>&copy; 2025 EG Empório Digital. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- INTEGRAÇÃO SUPABASE (BANCO DE DADOS) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script>
+        // --- DADOS DO PROJETO REAIS ---
+        const supabaseUrl = 'https://gtmtbaatwzhsthvymhox.supabase.co'
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd0bXRiYWF0d3poc3RodnltaG94Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEyNzQ2OTQsImV4cCI6MjA4Njg1MDY5NH0.Z1ZKVxubWtF7Q1dpBh1Dz3s8qhVBC5Vd3OlEuHZan1w'
+        
+        // Inicializa o cliente
+        const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey)
+
+        document.getElementById('cotacaoForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Efeito visual no botão
+            const btn = document.querySelector('.btn-neon');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'Enviando... <i class="fa-solid fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            // Coleta os dados do formulário
+            const dados = {
+                nome: document.getElementById('nome').value,
+                whatsapp: document.getElementById('whatsapp').value,
+                tipo_veiculo: document.getElementById('tipoVeiculo').value,
+                quantidade: document.getElementById('quantidade').value,
+                detalhes: document.getElementById('detalhes').value,
+                cidade: document.getElementById('cidade').value,
+                status: 'novo' // Define como novo lead automaticamente
+            };
+
+            console.log("Enviando dados:", dados);
+
+            try {
+                // Envia para a tabela 'leads' no Supabase
+                const { data, error } = await supabaseClient
+                    .from('leads')
+                    .insert([dados])
+                    .select();
+
+                if (error) throw error;
+
+                // Sucesso
+                btn.style.backgroundColor = '#22c55e'; // Verde
+                btn.innerHTML = 'Cotação Enviada! <i class="fa-solid fa-check"></i>';
+                
+                // Limpa o formulário
+                document.getElementById('cotacaoForm').reset();
+
+                // Restaura o botão após 3 segundos
+                setTimeout(() => {
+                    btn.style.backgroundColor = ''; 
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }, 3000);
+
+            } catch (error) {
+                console.error('Erro detalhado:', error);
+                alert('Erro ao enviar: ' + (error.message || "Verifique sua conexão"));
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>

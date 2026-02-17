@@ -1,0 +1,576 @@
+/* RESET E VARIÁVEIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #111; /* Preto Absoluto */
+    --glass: rgba(255, 255, 255, 0.1); /* Vidro */
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --accent: #ff5e00; /* Laranja Neon agressivo */
+    --text-main: #ffffff;
+    --text-gray: #a3a3a3;
+}
+
+body {
+    background-color: var(--primary);
+    color: var(--text-main);
+    font-family: 'Open Sans', sans-serif;
+    overflow-x: hidden; /* Evita rolagem lateral */
+    
+    /* IMAGEM PADRÃO (DESKTOP - McLaren) MOVIDA PARA O BODY */
+    background: url('https://i.ibb.co/G48Hbt2X/wp11968006.png') no-repeat center center/cover;
+    background-attachment: fixed; /* Fixa a imagem no fundo da tela inteira */
+}
+
+h1, h2, h3, h4, .btn-neon, .badge {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* OVERLAY GERAL (CAMADA ESCURA FIXA) */
+.overlay {
+    position: fixed; /* AGORA É FIXO NA TELA INTEIRA */
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Gradiente ajustado para cobrir tudo uniformemente */
+    background: linear-gradient(90deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.3) 100%);
+    z-index: 0; /* Fica atrás do conteúdo */
+    pointer-events: none; /* Deixa clicar no que está embaixo */
+}
+
+/* HERO SECTION */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    z-index: 1; /* Fica acima do overlay */
+    /* Removemos o background daqui pois agora está no body */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 50px;
+    flex-wrap: wrap;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* TEXTOS DA ESQUERDA */
+.hero-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.badge {
+    display: inline-block;
+    background: linear-gradient(45deg, var(--accent), #ff0000);
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px rgba(255, 94, 0, 0.4);
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    line-height: 1.1;
+    font-weight: 900;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+/* CORREÇÃO DA FONTE: Laranja Sólido e Legível */
+.hero-text .highlight {
+    color: var(--accent); 
+    display: block;
+    text-shadow: 0 0 30px rgba(255, 94, 0, 0.6); /* Brilho Neon atrás */
+    -webkit-text-stroke: 0; /* Removido o contorno */
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    color: #e2e2e2;
+    margin-bottom: 40px;
+    max-width: 500px;
+    line-height: 1.6;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.hero-stats {
+    display: flex;
+    gap: 40px;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 20px;
+}
+
+.stat-item strong {
+    display: block;
+    font-size: 1.8rem;
+    color: var(--accent);
+}
+
+.stat-item span {
+    font-size: 0.9rem;
+    color: #ccc;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* O FORMULÁRIO GLASSMORPHISM */
+.form-wrapper {
+    width: 100%;
+    max-width: 450px;
+}
+
+.glass-form {
+    background: rgba(0, 0, 0, 0.4); /* Escurecido levemente para contraste */
+    backdrop-filter: blur(15px); /* O desfoque mágico */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+}
+
+.glass-form h3 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.glass-form p {
+    font-size: 0.9rem;
+    color: #ccc;
+    margin-bottom: 25px;
+}
+
+/* INPUTS MODERNOS */
+.input-line {
+    position: relative;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.input-line i {
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 1.1rem;
+    z-index: 10;
+}
+
+.input-line input, 
+.input-line select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding: 10px 10px 10px 35px; /* Espaço para o ícone */
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+    font-family: 'Open Sans', sans-serif;
+}
+
+/* Estilo específico para o Textarea (Caixa Grande) */
+.textarea-line {
+    align-items: flex-start; /* Ícone no topo */
+}
+
+.textarea-line i {
+    top: 10px;
+}
+
+.input-line textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding: 8px 10px 8px 35px;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+    resize: none; /* Trava redimensionamento */
+    height: 80px; /* Altura fixa */
+    font-family: 'Open Sans', sans-serif;
+    transition: all 0.3s;
+}
+
+/* Cores do Select e Placeholders */
+.input-line select {
+    color: #fff;
+    cursor: pointer;
+}
+.input-line select option {
+    background: #111; /* Fundo preto nas opções */
+    color: white;
+}
+
+.input-line input::placeholder,
+.input-line textarea::placeholder {
+    color: #888;
+}
+
+/* Foco (Ao clicar) */
+.input-line input:focus,
+.input-line select:focus,
+.input-line textarea:focus {
+    border-bottom-color: var(--accent);
+}
+
+/* BOTÃO NEON */
+.btn-neon {
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    padding: 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(255, 94, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-neon:hover {
+    background: #ff7b00;
+    box-shadow: 0 0 25px rgba(255, 94, 0, 0.6);
+    transform: translateY(-2px);
+}
+
+/* FAIXA DE BENEFÍCIOS (Agora com transparência para ver o fundo) */
+.benefits-strip {
+    position: relative;
+    z-index: 1;
+    background: rgba(10, 10, 10, 0.85); /* 85% opaco */
+    backdrop-filter: blur(5px);
+    padding: 40px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.strip-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.strip-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.strip-item i {
+    font-size: 2rem;
+    color: #111;
+    background: #fff;
+    padding: 10px;
+    border-radius: 50%;
+}
+
+.strip-item h4 {
+    font-size: 1.1rem;
+    color: white;
+}
+
+.strip-item p {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+}
+
+/* NOVA SEÇÃO: PRODUTOS (Transparente) */
+.products-section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 0;
+    background: rgba(14, 14, 14, 0.8); /* Fundo semi-transparente */
+    backdrop-filter: blur(5px);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+.section-title .highlight {
+    color: var(--accent);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #999;
+    margin-bottom: 50px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.gallery-card {
+    background: rgba(26, 26, 26, 0.9);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: 0.3s;
+}
+
+.gallery-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: 0.3s;
+}
+
+.gallery-card:hover img {
+    opacity: 1;
+}
+
+.card-info {
+    padding: 20px;
+}
+
+.card-info h4 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.card-info p {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* NOVA SEÇÃO: AUTORIDADE (Transparente) */
+.authority-section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 0;
+    background: rgba(5, 5, 5, 0.9); /* Quase sólido, mas passa luz */
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.authority-content {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.auth-text {
+    flex: 1;
+}
+
+.auth-text h3 {
+    font-size: 2rem;
+    color: white;
+    margin-bottom: 20px;
+    border-left: 5px solid var(--accent);
+    padding-left: 15px;
+}
+
+.auth-text p {
+    color: #ccc;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.check-list li {
+    list-style: none;
+    margin-bottom: 10px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.check-list li i {
+    color: var(--accent);
+}
+
+.auth-image {
+    flex: 1;
+    min-width: 300px;
+}
+
+.auth-image img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    filter: grayscale(100%);
+    transition: 0.3s;
+}
+
+.auth-image:hover img {
+    filter: grayscale(0%);
+}
+
+/* MARKETING EG EMPÓRIO DIGITAL */
+.developer-marketing {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(45deg, rgba(17,17,17,0.95), rgba(26,26,26,0.95));
+    padding: 40px 0;
+    border-top: 1px solid var(--accent);
+    text-align: center;
+}
+
+.dev-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.dev-logo-area i {
+    font-size: 3rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.dev-text h4 {
+    font-size: 1.5rem;
+    color: white;
+    text-transform: uppercase;
+}
+
+.dev-text p {
+    color: #999;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
+
+.btn-dev {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.btn-dev:hover {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 94, 0, 0.5);
+}
+
+/* RODAPÉ */
+.footer-simple {
+    position: relative;
+    z-index: 1;
+    background: #000;
+    color: #444;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.8rem;
+}
+
+/* MOBILE FIRST E RESPONSIVIDADE */
+@media (max-width: 900px) {
+    body {
+        /* IMAGEM MOBILE NOVA (MERCEDES) NO BODY */
+        background: url('https://i.ibb.co/dyBcnRr/desktop-wallpaper-mercedes-f1-2021-f1-2021-in-2021-f1-2021-mercedes.jpg') no-repeat center center/cover;
+        
+        /* CORREÇÃO DO PROBLEMA DE SUMIR */
+        background-attachment: fixed; /* Deixa fixo de verdade */
+        background-position: 60% center; /* Traz o foco para o carro */
+    }
+
+    .hero {
+        padding-bottom: 60px; /* Espaço extra no mobile */
+        /* NENHUM BACKGROUND AQUI, ELE VEM DO BODY */
+    }
+
+    /* Overlay escuro adaptado para mobile (mais claro para ver a Mercedes) */
+    .overlay {
+        background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.7) 100%);
+    }
+
+    .hero-content {
+        flex-direction: column; /* FORÇA LAYOUT VERTICAL */
+        text-align: center;
+        gap: 30px;
+    }
+    
+    .hero-text h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .form-wrapper {
+        width: 100%;
+        margin-top: 20px;
+    }
+    
+    .glass-form {
+        padding: 25px;
+        /* MAIS TRANSPARENTE AINDA NO MOBILE */
+        background: rgba(0, 0, 0, 0.15); 
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .input-line {
+        text-align: left; /* Mantém input legível */
+    }
+
+    .strip-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+    
+    .strip-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* Ajustes das novas seções no mobile */
+    .authority-content {
+        flex-direction: column;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+}
